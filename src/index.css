@@ -1,0 +1,183 @@
+@import 'tailwindcss';
+
+/* Celulares baixos: nome, saco e botão precisam caber na primeira tela. */
+@custom-variant baixo (@media (max-height: 40rem) and (max-width: 48rem));
+
+@theme {
+  /* preto/grafite/osso = fundo/painel/texto; vermelho = âmbar (ação); ouro = amarelo (degradê). */
+  --color-preto: #08090c;
+  --color-grafite: #11131b;
+  --color-grafite-claro: #171923;
+  --color-osso: #f3f4f6;
+  --color-vermelho: #f5a623;
+  --color-vermelho-escuro: #c9780f;
+  --color-ouro: #ffd23a;
+
+  --font-titulo: 'Montserrat Variable', 'Arial', sans-serif;
+  --font-corpo: 'Plus Jakarta Sans Variable', system-ui, sans-serif;
+
+  /* Espelham src/lib/motion.ts para as transições em CSS. */
+  --duracao-rapida: 160ms;
+  --duracao-media: 240ms;
+  --ease-padrao: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@layer base {
+  :root {
+    --altura-topo: 5.75rem; /* aviso + menu */
+    --altura-contato: calc(3rem + env(safe-area-inset-bottom));
+  }
+
+  @media (min-width: 48rem) {
+    :root {
+      --altura-contato: 0px;
+    }
+  }
+
+  html {
+    background: var(--color-preto);
+    color: var(--color-osso);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    font-family: var(--font-corpo);
+    font-size: 1rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  @media (min-width: 64rem) {
+    body {
+      font-size: 1.0625rem;
+    }
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-vermelho);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .titulo {
+    font-family: var(--font-titulo);
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    line-height: 1.08;
+  }
+
+  /* Degradê amarelo -> âmbar aplicado a um trecho do título. */
+  .titulo-destaque {
+    background: linear-gradient(100deg, var(--color-ouro), var(--color-vermelho));
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+  }
+
+  /* Selo em pílula, usado acima dos títulos de seção. */
+  .selo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border-radius: 999px;
+    border: 1px solid color-mix(in srgb, var(--color-vermelho) 35%, transparent);
+    background: color-mix(in srgb, var(--color-vermelho) 10%, transparent);
+    padding: 0.4rem 1rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-vermelho);
+  }
+
+  .selo::before {
+    content: '';
+    width: 0.4rem;
+    height: 0.4rem;
+    border-radius: 999px;
+    background: var(--color-vermelho);
+  }
+
+  /* Painel escuro com borda fina e cantos de 16px: base dos cards. */
+  .painel {
+    border-radius: 16px;
+    border: 1px solid color-mix(in srgb, var(--color-osso) 10%, transparent);
+    background: var(--color-grafite);
+  }
+
+  .botao {
+    display: inline-flex;
+    min-height: 52px;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 999px;
+    padding: 0 1.75rem;
+    font-weight: 700;
+    cursor: pointer;
+    background: linear-gradient(135deg, var(--color-ouro), var(--color-vermelho));
+    color: #1a1203;
+    transition:
+      transform var(--duracao-rapida) var(--ease-padrao),
+      box-shadow var(--duracao-rapida) var(--ease-padrao);
+  }
+
+  .botao:hover {
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-vermelho) 20%, transparent);
+  }
+
+  .botao:active {
+    transform: translateY(1px);
+  }
+
+  .botao-contorno {
+    display: inline-flex;
+    min-height: 52px;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 999px;
+    padding: 0 1.75rem;
+    font-weight: 700;
+    cursor: pointer;
+    background: transparent;
+    color: var(--color-osso);
+    border: 1px solid color-mix(in srgb, var(--color-osso) 18%, transparent);
+    transition:
+      border-color var(--duracao-rapida) var(--ease-padrao),
+      color var(--duracao-rapida) var(--ease-padrao);
+  }
+
+  .botao-contorno:hover {
+    border-color: var(--color-vermelho);
+    color: var(--color-vermelho);
+  }
+
+  .link {
+    display: inline-flex;
+    min-height: 44px;
+    min-width: 44px;
+    align-items: center;
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 5px;
+    text-decoration-thickness: 1px;
+    transition: opacity var(--duracao-rapida) var(--ease-padrao);
+  }
+
+  .link:hover {
+    opacity: 0.7;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 1ms !important;
+    animation-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+}
