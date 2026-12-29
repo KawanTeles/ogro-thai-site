@@ -68,6 +68,16 @@
     line-height: 1.08;
   }
 
+  /* Título de seção: 28 a 32px no celular, 40 a 48px no computador. */
+  .titulo-secao {
+    font-size: clamp(1.75rem, 1.46rem + 1.72vw, 3rem);
+  }
+
+  /* Placeholder de foto enquanto carrega: evita bloco vazio na rolagem. */
+  .foto-carregando {
+    background: var(--color-grafite);
+  }
+
   /* Degradê amarelo -> âmbar aplicado a um trecho do título. */
   .titulo-destaque {
     background: linear-gradient(100deg, var(--color-ouro), var(--color-vermelho));

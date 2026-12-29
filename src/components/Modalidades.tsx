@@ -1,17 +1,18 @@
 import { motion, useMotionValue, useReducedMotion, useSpring } from 'framer-motion';
 import type { PointerEvent } from 'react';
+import { CabecalhoSecao } from './CabecalhoSecao';
 import { site } from '../data/site';
 import { curva, duracao } from '../lib/motion';
 import { Foto } from './Foto';
 
 const container = {
   oculto: {},
-  visivel: { transition: { staggerChildren: 0.12 } },
+  visivel: { transition: { staggerChildren: 0.08 } },
 };
 
 const item = {
-  oculto: { opacity: 0, y: 28 },
-  visivel: { opacity: 1, y: 0, transition: { duration: duracao.lenta, ease: curva.entrada } },
+  oculto: { opacity: 0, y: 20 },
+  visivel: { opacity: 1, y: 0, transition: { duration: duracao.media, ease: curva.entrada } },
 };
 
 interface Props {
@@ -31,8 +32,8 @@ function CardModalidade({ turma, aoAgendar }: Props) {
     const caixa = ev.currentTarget.getBoundingClientRect();
     const px = (ev.clientX - caixa.left) / caixa.width - 0.5;
     const py = (ev.clientY - caixa.top) / caixa.height - 0.5;
-    ry.set(px * 10);
-    rx.set(-py * 10);
+    ry.set(px * 8);
+    rx.set(-py * 8);
   };
 
   const sair = () => {
@@ -49,24 +50,16 @@ function CardModalidade({ turma, aoAgendar }: Props) {
       className="painel flex h-full flex-col overflow-hidden"
     >
       <div className="relative">
-        <Foto
-          {...turma.foto}
-          sizes="(min-width: 1024px) 30vw, 90vw"
-          className="aspect-[4/3] w-full object-cover"
-        />
-        <span className="selo absolute top-4 left-4 bg-preto/80">{turma.etiqueta}</span>
+        <Foto {...turma.foto} sizes="(min-width: 1024px) 22vw, 90vw" className="aspect-[16/11] w-full object-cover" />
+        <span className="selo absolute top-3 left-3 bg-preto/80 text-[0.65rem]">{turma.etiqueta}</span>
       </div>
-      <div className="flex flex-1 flex-col p-6">
-        <h3 className="titulo m-0 text-2xl">{turma.nome}</h3>
-        <p className="mt-2 mb-0 text-osso/75">{turma.descricao}</p>
-        <p className="mt-4 mb-6 inline-flex items-center gap-2 self-start rounded-full border border-osso/15 px-3 py-1.5 text-sm text-osso/70">
+      <div className="flex flex-1 flex-col p-4">
+        <h3 className="titulo m-0 text-xl">{turma.nome}</h3>
+        <p className="mt-1.5 mb-0 line-clamp-2 text-sm text-osso/75">{turma.descricao}</p>
+        <p className="mt-3 mb-4 inline-flex items-center self-start rounded-full border border-osso/15 px-2.5 py-1 text-xs text-osso/70">
           {turma.publico}
         </p>
-        <button
-          type="button"
-          onClick={() => aoAgendar(turma.id)}
-          className="botao-contorno mt-auto w-full justify-between"
-        >
+        <button type="button" onClick={() => aoAgendar(turma.id)} className="botao-contorno mt-auto min-h-11 w-full justify-between px-4 text-sm">
           {site.modalidades.botao}
           <span aria-hidden="true">&rarr;</span>
         </button>
@@ -79,21 +72,15 @@ export function Modalidades({ aoAgendar }: { aoAgendar: (turmaId: string) => voi
   const { selo, titulo, intro, lista } = site.modalidades;
 
   return (
-    <section id="modalidades" aria-labelledby="modalidades-titulo" className="scroll-mt-24 bg-grafite/40 px-4 py-20 sm:px-8 lg:px-14 lg:py-28">
-      <div className="mx-auto max-w-[80rem] text-center">
-        <p className="selo mx-auto">{selo}</p>
-        <h2 id="modalidades-titulo" className="titulo m-0 mt-4 text-[clamp(2.25rem,4.6vw,3.5rem)]">
-          {titulo}
-        </h2>
-        <p className="mx-auto mt-4 max-w-[52ch] text-osso/75">{intro}</p>
-      </div>
+    <section id="modalidades" aria-labelledby="modalidades-titulo" className="scroll-mt-24 bg-grafite/40 px-4 py-12 sm:px-8 lg:px-14 lg:py-20">
+      <CabecalhoSecao id="modalidades-titulo" selo={selo} titulo={titulo} intro={intro} />
 
       <motion.div
         initial="oculto"
         whileInView="visivel"
         viewport={{ once: true, amount: 0.15 }}
         variants={container}
-        className="mx-auto mt-12 grid max-w-[80rem] gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:[&>*:nth-child(4)]:col-start-2"
+        className="mx-auto mt-10 grid max-w-[80rem] gap-5 sm:grid-cols-2 lg:grid-cols-4"
       >
         {lista.map((turma) => (
           <CardModalidade key={turma.id} turma={turma} aoAgendar={aoAgendar} />

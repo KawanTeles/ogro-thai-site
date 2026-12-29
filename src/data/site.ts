@@ -9,9 +9,9 @@ export const site = {
 
   contato: {
     telefone: '(00) 00000-0000',
-    endereco: 'Rua Exemplo, 000 — Bairro Exemplo',
+    endereco: 'Rua Exemplo, 000, Bairro Exemplo',
     instagram: '@ogrothai (exemplo)',
-    horario: ['Segunda a sexta: 07h às 22h', 'Sábado: 09h às 13h'],
+    horario: ['Segunda a sexta, 07h às 22h', 'Sábado, 09h às 13h'],
   },
 
   whatsapp: {
@@ -37,11 +37,10 @@ export const site = {
   abertura: {
     selo: `Academia Ogro Thai · desde ${new Date().getFullYear() - 9}`,
     linhas: [
-      { texto: 'Treino sério,', destaque: false },
-      { texto: 'academia acolhedora.', destaque: false },
-      { texto: 'Você aprende no seu ritmo, com gente de verdade por perto.', destaque: true },
+      { texto: 'Aprenda Muay Thai do zero.', destaque: false },
+      { texto: 'No seu ritmo.', destaque: true },
     ],
-    texto: 'Nunca treinou? Venha fazer uma aula. Você não precisa saber nada de muay thai.',
+    texto: 'Turma para iniciantes todos os dias, sempre com um professor por perto.',
     dicaSaco: 'Toque, clique ou arraste o saco para bater.',
     botaoSaco: 'Bater no saco',
     descricaoSaco: 'Saco de pancada de couro preso por corrente, balançando em três dimensões.',
@@ -49,86 +48,43 @@ export const site = {
 
   sobre: {
     selo: 'Quem somos',
-    tituloBranco: 'Mais do que uma arte marcial.',
-    tituloDestaque: 'Uma academia de verdade.',
+    tituloBranco: 'Disciplina, técnica',
+    tituloDestaque: 'e uma comunidade de verdade.',
     texto:
-      'Sacos, aparadores e espaço para treinar em dupla. Quem está começando divide o salão com quem já luta, cada um no seu ritmo. Nossa proposta vai além da técnica: disciplina, saúde e uma comunidade que recebe bem quem chega.',
+      'Sacos, aparadores e espaço para treinar em dupla. Quem está começando divide o salão com quem já luta, cada um no seu ritmo.',
     numeros: [
       { valor: 180, rotulo: 'alunos treinando' },
       { valor: 9, rotulo: 'anos de portas abertas' },
       { valor: 32, rotulo: 'aulas por semana' },
     ],
     foto: { nome: 'salao', alt: 'Aluno enrolando a bandagem antes do treino' },
-    legenda: { titulo: 'Ambiente sério', texto: 'Técnica antes de intensidade, desde a primeira aula' },
-  },
-
-  golpes: {
-    selo: 'As oito armas',
-    titulo: 'A arte das oito armas',
-    intro:
-      'No muay thai se luta com oito partes do corpo: dois punhos, dois cotovelos, dois joelhos e duas canelas. Escolha uma para ver o que ela faz.',
-    armas: [
-      {
-        id: 'punhos',
-        parte: 'Punhos',
-        golpe: 'Direto',
-        nomeTailandes: 'mat trong',
-        texto:
-          'O soco em linha reta. O braço estica saindo da guarda e volta pelo mesmo caminho. É um dos primeiros golpes que se aprende e serve para medir a distância.',
-      },
-      {
-        id: 'cotovelos',
-        parte: 'Cotovelos',
-        golpe: 'Cotovelada horizontal',
-        nomeTailandes: 'sok tat',
-        texto:
-          'O cotovelo corta de lado, na altura do rosto, com o tronco girando junto. Só alcança de muito perto. No treino é praticado em aparadores, com controle.',
-      },
-      {
-        id: 'joelhos',
-        parte: 'Joelhos',
-        golpe: 'Joelhada reta',
-        nomeTailandes: 'khao trong',
-        texto:
-          'O quadril avança e o joelho entra em linha reta no tronco. É muito usada no clinch, quando os lutadores se seguram pelo pescoço e pelos braços.',
-      },
-      {
-        id: 'canelas',
-        parte: 'Canelas',
-        golpe: 'Chute circular',
-        nomeTailandes: 'te tat',
-        texto:
-          'O pé de apoio gira, o quadril vira e a perna sobe em arco. Quem acerta é a canela, não o pé. É o chute mais conhecido do muay thai.',
-      },
-    ],
+    legenda: { titulo: 'Ambiente sério', texto: 'Técnica antes de intensidade, desde o primeiro dia' },
   },
 
   modalidades: {
     selo: 'Modalidades',
     titulo: 'Um programa para cada objetivo',
-    intro: 'Turmas estruturadas por nível técnico e faixa etária, para treinar com segurança e no seu ritmo.',
-    botao: 'Agendar aula nesta turma',
+    intro: 'Turmas por nível técnico e faixa etária, treinando com segurança.',
+    botao: 'Agendar',
     rotuloPublico: 'Para quem',
     lista: [
       {
         id: 'iniciante',
         nome: 'Iniciante',
-        etiqueta: 'Passo inicial recomendado',
+        etiqueta: 'Passo inicial',
         resumo: 'Para quem nunca treinou.',
-        descricao:
-          'Você aprende a ficar em guarda, a se deslocar e os golpes básicos, sempre no saco e no aparador. Ninguém precisa lutar.',
+        descricao: 'Guarda, deslocamento e golpes básicos, no saco e no aparador.',
         publico: 'A partir de 16 anos, sem experiência',
         duracao: '60 minutos',
-        levar: 'Roupa leve e água. Na aula experimental emprestamos as luvas.',
+        levar: 'Roupa leve e água. Luvas emprestadas na primeira aula.',
         foto: { nome: 'iniciante', foco: '50% 30%', alt: 'Aluna golpeando o aparador em pé de guarda' },
       },
       {
         id: 'avancado',
         nome: 'Avançado',
-        etiqueta: 'Combinações e sparring',
+        etiqueta: 'Sparring',
         resumo: 'Para quem já domina a base.',
-        descricao:
-          'Combinações longas, clinch e sparring orientado, com proteção e intensidade combinada antes de começar.',
+        descricao: 'Combinações longas, clinch e sparring orientado pelo professor.',
         publico: 'Alunos liberados pelo professor',
         duracao: '75 minutos',
         levar: 'Luvas, caneleiras, protetor bucal e bandagem.',
@@ -137,22 +93,20 @@ export const site = {
       {
         id: 'feminino',
         nome: 'Feminino',
-        etiqueta: 'Turma só de mulheres',
+        etiqueta: 'Só mulheres',
         resumo: 'Técnica e condicionamento.',
-        descricao:
-          'Técnica, condicionamento e trabalho em dupla. Recebe iniciantes e alunas experientes na mesma aula.',
+        descricao: 'Turma só de mulheres, iniciantes e experientes juntas.',
         publico: 'Mulheres a partir de 16 anos',
         duracao: '60 minutos',
-        levar: 'Roupa leve e água. Na aula experimental emprestamos as luvas.',
+        levar: 'Roupa leve e água. Luvas emprestadas na primeira aula.',
         foto: { nome: 'feminino', foco: '50% 25%', alt: 'Aluna em pé de guarda durante o treino' },
       },
       {
         id: 'infantil',
         nome: 'Infantil',
-        etiqueta: 'Brincadeira e disciplina',
-        resumo: 'Para crianças, dos 7 aos 12 anos.',
-        descricao:
-          'Coordenação, equilíbrio e respeito ao colega. Os golpes são treinados em aparadores, sem luta entre as crianças.',
+        etiqueta: 'Crianças',
+        resumo: 'Dos 7 aos 12 anos.',
+        descricao: 'Coordenação e disciplina em aparadores, sem luta entre colegas.',
         publico: 'De 7 a 12 anos, com um responsável',
         duracao: '45 minutos',
         levar: 'Roupa confortável e água.',
@@ -164,10 +118,8 @@ export const site = {
   horarios: {
     selo: 'Agenda',
     titulo: 'Horários',
-    intro: 'Filtre por turma ou por dia da semana. Toque num horário para agendar uma aula experimental nele.',
+    intro: 'Escolha o dia e toque num horário para agendar.',
     rotuloDia: 'Dia',
-    rotuloTurma: 'Turma',
-    todos: 'Todos',
     botao: 'Agendar',
     dias: [
       { id: 'seg', nome: 'Segunda' },
@@ -216,25 +168,25 @@ export const site = {
   equipe: {
     selo: 'Quem ensina',
     titulo: 'Professores',
-    intro: 'Três professores, cada um com um foco, sempre presentes no tatame durante as aulas.',
+    intro: 'Sempre presentes no tatame durante as aulas.',
     professores: [
       {
         nome: 'Renato Bastos',
         funcao: 'Fundador e head coach',
-        bio: 'Abriu a Ogro Thai há 9 anos. Hoje acompanha de perto a turma avançada e os pré-instrutores.',
+        bio: 'Acompanha de perto a turma avançada e os pré-instrutores.',
         foto: { nome: 'professor-renato', alt: 'Retrato de Renato Bastos, professor da Ogro Thai' },
       },
       {
         nome: 'Juliana Prado',
         funcao: 'Instrutora da turma feminina',
-        bio: 'Toca a turma feminina e parte da avançada, com atenção grande a técnica antes de intensidade.',
+        bio: 'Técnica antes de intensidade, para iniciantes e avançadas.',
         foto: { nome: 'professora-juliana', alt: 'Retrato de Juliana Prado, professora da Ogro Thai' },
       },
       {
         nome: 'Diego Hortêncio',
         funcao: 'Instrutor da turma iniciante e infantil',
-        bio: 'Primeiro contato de quase todo aluno novo, incluindo as crianças da turma infantil.',
-        foto: { nome: 'bandagem', alt: 'Retrato de Diego Hortêncio, professor da Ogro Thai' },
+        bio: 'Primeiro contato de quase todo aluno novo.',
+        foto: { nome: 'professor-diego', foco: '50% 22%', alt: 'Retrato de Diego Hortêncio, professor da Ogro Thai' },
       },
     ],
   },
@@ -242,7 +194,7 @@ export const site = {
   estrutura: {
     selo: 'Estrutura',
     titulo: 'Conheça o espaço',
-    intro: 'Sacos, tatame e área de aparadores. Arraste para os lados.',
+    intro: 'Sacos, tatame e área de aparadores.',
     fotos: [
       { nome: 'saco', alt: 'Aluno golpeando um saco de pancada', legenda: 'Sacos de pancada de couro' },
       { nome: 'avancado', alt: 'Dois lutadores treinando joelhada e chute', legenda: 'Área de sparring supervisionado' },
@@ -255,7 +207,7 @@ export const site = {
   planos: {
     selo: 'Planos',
     titulo: 'Três formas de treinar',
-    intro: 'Nenhum plano trava o aluno: é só avisar com uma semana de antecedência para trocar ou sair.',
+    intro: 'Troque ou saia avisando uma semana antes.',
     rotuloDestaque: 'Mais escolhido',
     botao: 'Agendar aula experimental',
     porMes: '/mês',
@@ -348,7 +300,7 @@ export const site = {
   mapa: {
     selo: 'Como chegar',
     titulo: 'Onde estamos',
-    texto: 'Endereço, telefone e horário de funcionamento. O mapa abaixo é ilustrativo, sem localização real.',
+    texto: 'Endereço, telefone e horário de funcionamento.',
     rotuloEndereco: 'Endereço',
     rotuloTelefone: 'Telefone da recepção',
     rotuloHorario: 'Horário de funcionamento',

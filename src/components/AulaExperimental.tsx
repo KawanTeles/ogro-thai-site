@@ -145,7 +145,7 @@ export function AulaExperimental({ escolha }: { escolha: Escolha }) {
                   aria-describedby={erros.turma ? 'erro-turma' : undefined}
                   className={campoClasse}
                 >
-                  <option value="">—</option>
+                  <option value="">Escolher</option>
                   {turmas.map((t) => (
                     <option key={t.id} value={t.id}>
                       {t.nome}

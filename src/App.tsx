@@ -2,13 +2,11 @@ import { useState } from 'react';
 import { Abertura } from './components/Abertura';
 import { AulaExperimental } from './components/AulaExperimental';
 import { AvisoDemo } from './components/AvisoDemo';
-import { Contato } from './components/Contato';
 import { Estrutura } from './components/Estrutura';
-import { Faq } from './components/Faq';
+import { FaqContato } from './components/FaqContato';
 import { Horarios } from './components/Horarios';
 import { Menu } from './components/Menu';
 import { Modalidades } from './components/Modalidades';
-import { OitoArmas } from './components/OitoArmas';
 import { Planos } from './components/Planos';
 import { Professores } from './components/Professores';
 import { Sobre } from './components/Sobre';
@@ -37,16 +35,14 @@ export default function App() {
         <Abertura aoAgendar={() => irParaFormulario({})} />
         <Sobre />
         <Modalidades aoAgendar={(turmaId) => irParaFormulario({ turmaId, nota: turmasPorId[turmaId] })} />
-        <OitoArmas />
         <Horarios aoAgendar={(turmaId, nota) => irParaFormulario({ turmaId, nota })} />
         <Professores />
         <Estrutura />
         <Planos aoAgendar={(nota) => irParaFormulario({ nota })} />
         <AulaExperimental escolha={escolha} />
-        <Faq />
-        <Contato />
+        <FaqContato />
       </main>
-      <footer className="border-t border-osso/10 px-4 py-10 text-sm text-osso/60 sm:px-8 lg:px-14">
+      <footer className="border-t border-osso/10 px-4 py-8 text-sm text-osso/60 sm:px-8 lg:px-14">
         <p className="m-0">
           {site.nome} {site.modalidade}. {site.rodape.texto}
         </p>

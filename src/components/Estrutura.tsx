@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react';
+import { CabecalhoSecao } from './CabecalhoSecao';
 import { site } from '../data/site';
 import { Foto } from './Foto';
 
@@ -34,13 +35,9 @@ export function Estrutura() {
   };
 
   return (
-    <section id="estrutura" aria-labelledby="estrutura-titulo" className="scroll-mt-24 py-20 lg:py-28">
-      <div className="mx-auto max-w-[80rem] px-4 text-center sm:px-8 lg:px-14">
-        <p className="selo mx-auto">{selo}</p>
-        <h2 id="estrutura-titulo" className="titulo m-0 mt-4 text-[clamp(2.25rem,4.6vw,3.5rem)]">
-          {titulo}
-        </h2>
-        <p className="mx-auto mt-4 max-w-[52ch] text-osso/75">{intro}</p>
+    <section id="estrutura" aria-labelledby="estrutura-titulo" className="scroll-mt-24 py-12 lg:py-20">
+      <div className="px-4 sm:px-8 lg:px-14">
+        <CabecalhoSecao id="estrutura-titulo" selo={selo} titulo={titulo} intro={intro} />
       </div>
 
       <div
@@ -50,19 +47,19 @@ export function Estrutura() {
         onPointerMove={(e) => aoMover(e.clientX)}
         onPointerUp={() => (arrastando.current = false)}
         onPointerLeave={() => (arrastando.current = false)}
-        className="mt-12 flex cursor-grab snap-x snap-mandatory gap-4 overflow-x-auto px-[10vw] pb-4 active:cursor-grabbing [scrollbar-width:none] sm:px-[18vw] [&::-webkit-scrollbar]:hidden"
+        className="mt-8 flex cursor-grab snap-x snap-mandatory gap-4 overflow-x-auto px-[10vw] pb-4 active:cursor-grabbing [scrollbar-width:none] sm:px-[18vw] [&::-webkit-scrollbar]:hidden"
       >
         {fotos.map((f) => (
-          <div key={f.nome} className="painel relative w-[78vw] shrink-0 snap-center overflow-hidden sm:w-[52vw] lg:w-[40vw]">
-            <Foto nome={f.nome} alt={f.alt} sizes="60vw" className="aspect-[4/3] w-full object-cover" />
-            <p className="pointer-events-none absolute right-4 bottom-4 left-4 m-0 rounded-xl bg-preto/80 px-4 py-2.5 text-sm font-semibold">
+          <div key={f.nome} className="painel relative w-[78vw] shrink-0 snap-center overflow-hidden sm:w-[52vw] lg:w-[36vw]">
+            <Foto nome={f.nome} alt={f.alt} sizes="55vw" className="aspect-[16/9] w-full object-cover" />
+            <p className="pointer-events-none absolute right-3 bottom-3 left-3 m-0 rounded-xl bg-preto/80 px-3 py-2 text-sm font-semibold">
               {f.legenda}
             </p>
           </div>
         ))}
       </div>
 
-      <div role="tablist" aria-label="Fotos da estrutura" className="mt-6 flex justify-center gap-2">
+      <div role="tablist" aria-label="Fotos da estrutura" className="mt-5 flex justify-center gap-2">
         {fotos.map((f, i) => (
           <button
             key={f.nome}

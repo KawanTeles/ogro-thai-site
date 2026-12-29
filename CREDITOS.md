@@ -8,8 +8,9 @@ Tratamento aplicado a todas: saturação reduzida, tom quente, contraste e conve
 | --- | --- | --- | --- |
 | `hero` | Abertura (fundo) | Colynary Media | https://unsplash.com/photos/inAxUskIN-I |
 | `salao` | Sobre | Metin Ozer | https://unsplash.com/photos/09dJc_3emGM |
-| `bandagem` | Professor Diego | Jonathan Tomas | https://unsplash.com/photos/4mglzMiSPCI |
+| `bandagem` | Estrutura | Jonathan Tomas | https://unsplash.com/photos/4mglzMiSPCI |
 | `saco` | Estrutura | Michael Starkie | https://unsplash.com/photos/ynaiLpRBigY |
+| `professor-diego` | Professor Diego (recortada) | Jonathan Tomas | https://unsplash.com/photos/nOmuMMslzxM |
 | `iniciante` | Modalidade iniciante | Anastase Maragos | https://unsplash.com/photos/IXMERRfOhog |
 | `avancado` | Modalidade avançada | Antonio Araujo | https://unsplash.com/photos/j_7Rd7uFl_g |
 | `feminino` | Modalidade feminina | Anastase Maragos | https://unsplash.com/photos/64BK2Ix1TvM |
